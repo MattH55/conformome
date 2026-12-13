@@ -19,6 +19,12 @@ MOLSTAR_VERSION = "5.11.0"  # published 2026-07-19; at least two weeks old at th
 MOLSTAR_BASE = f"https://cdn.jsdelivr.net/npm/molstar@{MOLSTAR_VERSION}/build/viewer/"
 REPO_URL = "https://github.com/matth55/conformome"
 MOLSTAR_FORMAT = {"PDB": "pdb", "mmCIF": "mmcif"}
+GA_MEASUREMENT_ID = "G-EPVC6Y5K58"  # Google Analytics 4 web stream for https://conformome.org
+GA_TAG = (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    f"gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>"
+)
 
 CSS = """
 :root{--bg:#fbfaf7;--surface:#ffffff;--fg:#1d1d1b;--muted:#5d5b55;--accent:#1f5a8a;--border:#d9d6cd;
@@ -174,6 +180,7 @@ def page(title: str, body: str, root: str, scripts: str = "", head_extra: str = 
 <link rel="icon" href="data:,">
 <style>{CSS}</style>
 {head_extra}
+{GA_TAG}
 </head>
 <body>
 <header class="site"><nav>
